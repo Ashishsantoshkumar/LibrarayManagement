@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
+
 
 import com.example.demo.Entity.BorrowedRecord;
 
@@ -17,7 +17,7 @@ public class BorrowRepository {
     @PersistenceContext
     private EntityManager entityManager;
 
-    @Transactional
+   
     public void save(BorrowedRecord record) {
         entityManager.persist(record);
     }

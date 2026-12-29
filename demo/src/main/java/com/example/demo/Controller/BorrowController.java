@@ -9,8 +9,10 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.demo.Dto.BorrowResponseDto;
 import com.example.demo.Entity.BorrowedRecord;
 import com.example.demo.Service.BorrowService;
 
@@ -25,18 +27,17 @@ public class BorrowController {
     }
 
     @PostMapping("/post")
-    public ResponseEntity<String> createBorrowRecord(@RequestBody BorrowedRecord record) {
-        borrowService.createBorrowRecord(record);
+    public ResponseEntity<String> createBorrowRecord(@RequestBody BorrowedRecord record,@RequestParam Long studId,@RequestParam Long bookId){
+        borrowService.createBorrowRecord(record,studId ,bookId);
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body("BorrowedRecord Creation sucessfully:");
     }
 
-    @GetMapping("")
-    public ResponseEntity<List<BorrowedRecord>> getAllBorrowRecords() {
-        List<BorrowedRecord> list = borrowService.getAllBorrowRecords();
-
+    @GetMapping("/")
+    public ResponseEntity<List<BorrowResponseDto>> getAllBorrowRecords() {
+        List<BorrowResponseDto> list = borrowService.getAllBorrowRecords();
         return ResponseEntity.ok(list);
     }
 

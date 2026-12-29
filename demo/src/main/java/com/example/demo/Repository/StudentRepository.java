@@ -30,10 +30,9 @@ public class StudentRepository {
     }
 
     public Student findById(Long id) {
-       return entityManager.find(Student.class,id);
+        return entityManager.find(Student.class, id);
     }
 
-    @Transactional
     public void deleteById(Long id) {
         Student student = entityManager.find(Student.class, id);
         if (student != null) {
@@ -41,5 +40,8 @@ public class StudentRepository {
         }
     }
 
-    
+    public Student findByName(String name) {
+        return entityManager.find(Student.class, name);
+    }
+
 }
